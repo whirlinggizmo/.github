@@ -182,14 +182,20 @@ the headers.
 
 ## Tools
 
-- **Python 3, standard library only, the same on every OS.** No make, no shell scripts.
+- **Python 3, the same on every OS.** No make, no shell scripts. A tool may use commonly
+  used libraries (Pillow and NumPy, for pictures); another one, or another language,
+  needs an exception granted, which the repo's `AGENTS.md` lists. A tool states what it
+  requires in its `--help`. A repo may be stricter, and allow the standard library alone.
 - **A script is `<verb>_<noun>`**: what it does, and to what (`check_`, `gen_` for
   committed generated files, `run_`, `build_`, `measure_`, `setup_`, `update_`,
-  `verify_`, ...). **A module, imported and never run, is one word**, and no script
+  `verify_`, ...). The verb is the one that says exactly what it does (`align_`, not
+  `edit_`), and the noun is as specific: `convert_fbx_to_glb`, not `convert_fbx`. One
+  job has one word across the tools. **A module, imported and never run, is one word**, and no script
   imports another: what scripts share goes in a module.
 - **Every tool answers `--help`** with its usage and nothing else done, and **refuses an
   argument it doesn't take**. A check runs every tool so, and fails a name, an import or
-  a `--help` that breaks these.
+  a `--help` that breaks these. A tool that runs inside another program, as Blender's do,
+  accepts its own arguments after `--`, and answers the same.
 - **No tool reads source code as text.** What a tool needs to know about code comes from
   something that parses it: the headers and sources through clang's AST, a shader
   through its compiler's reflection, Python through `ast`, another language through its
